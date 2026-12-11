@@ -17,7 +17,7 @@ class RunCommandsPlugin {
     }
 
     private static copyManifest(callback?: () => void): void {
-        exec("node ./script/copyManifest.ts", (err, stdout) => {
+        exec("bun ./script/copyManifest.ts", (err, stdout) => {
             // oxlint-disable-next-line no-console
             console.log("Copying manifest files...");
             if (err) {
@@ -70,7 +70,7 @@ class RunCommandsPlugin {
             isFirstRun = false;
 
             if (this.env["updateUserScripts"]) {
-                exec("node ./script/addUserScriptComment.ts", (err, stdout) => {
+                exec("bun ./script/addUserScriptComment.ts", (err, stdout) => {
                     if (err) {
                         // oxlint-disable-next-line no-console
                         console.error(`Error: ${err.message}`);

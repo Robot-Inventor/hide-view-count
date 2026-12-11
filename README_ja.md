@@ -34,20 +34,20 @@ Twitterのインプレッション数を非表示にして、承認欲求モン�
 
 ### 環境構築
 
-```powershell
-npm install
+```bash
+bun install
 ```
 
 ### ビルド
 
-```powershell
-npm run build
+```bash
+bun run build
 ```
 
 ### パッケージ化
 
-```powershell
-npm run package
+```bash
+bun run package
 ```
 
 Manifest v2（Firefox用）とManifest v3（Chrome用）の両方のファイルが、それぞれ次の場所に生成されます。
