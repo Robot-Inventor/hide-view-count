@@ -34,20 +34,20 @@ This is an extension to "not **see** the number of impressions". It cannot be us
 
 ### Setup
 
-```powershell
-npm install
+```bash
+bun install
 ```
 
 ### Build
 
-```powershell
-npm run build
+```bash
+bun run build
 ```
 
 ### Package
 
-```powershell
-npm run package
+```bash
+bun run package
 ```
 
 Both Manifest v2 (for Firefox) and Manifest v3 (for Chrome) files are generated in the following locations.
