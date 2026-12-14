@@ -1,6 +1,7 @@
 {
   "name": "hide-impression",
   "version": "2.2.5",
+  "private": true,
   "description": "Browser extension to hide the number of Twitter impressions",
   "keywords": [
     "addon",
@@ -18,7 +19,6 @@
     "url": "git+https://github.com/Robot-Inventor/hide-impression.git"
   },
   "type": "module",
-  "main": "index.js",
   "scripts": {
     "build": "cross-env NODE_ENV=production rspack build",
     "watch": "cross-env NODE_ENV=development rspack build --watch",
