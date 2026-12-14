@@ -30,7 +30,7 @@
     "version": "bun run build && git add ."
   },
   "dependencies": {
-    "chokidar": "^6.0.0",
+    "chokidar": "^6.0.1",
     "twi-ext": "^1.0.0",
     "web-ext": "^10.0.0"
   },
