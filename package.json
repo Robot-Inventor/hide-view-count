@@ -32,7 +32,7 @@
   "dependencies": {
     "chokidar": "^6.0.1",
     "twi-ext": "^1.4.2",
-    "web-ext": "^10.0.0"
+    "web-ext": "^10.10.0"
   },
   "devDependencies": {
     "@robot-inventor/oxlint-config": "^2.2.2",
