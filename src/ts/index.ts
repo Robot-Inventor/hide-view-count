@@ -1,29 +1,26 @@
-import { Timeline } from "twi-ext";
+import { Timeline, type Tweet } from "twi-ext";
 
-const onNewTweet = (): void => {
-    const viewCountWithIcons = document.querySelectorAll<HTMLAnchorElement>("[role='group'] a[href$='analytics']");
-    for (const viewCountWithIcon of viewCountWithIcons) {
-        if (viewCountWithIcon.parentElement) {
-            /*
-             * Measures against incompatibility with "Minimal Theme for Twitter" or other extensions.
-             * See [#7](https://github.com/Robot-Inventor/hide-view-count/issues/7)
-             */
-            viewCountWithIcon.href = "";
-            viewCountWithIcon.parentElement.style.display = "none";
-        }
-    }
+const onNewTweet = (tweet: Tweet): void => {
+    const viewCount = tweet.element.querySelector<HTMLAnchorElement>("a[href$='analytics']");
+    if (!viewCount) return;
 
-    const time = document.querySelector<HTMLElement>(`a[aria-describedby] time`);
-    if (time?.parentElement?.parentElement?.parentElement) {
-        const timeAndViewCountOuter = time.parentElement.parentElement.parentElement;
-        const targets = timeAndViewCountOuter.querySelectorAll<HTMLElement>("div ~ *");
-        for (const target of targets) {
-            target.style.display = "none";
-        }
+    /*
+     * Measures against incompatibility with "Minimal Theme for Twitter" or other extensions.
+     * See [#7](https://github.com/Robot-Inventor/hide-view-count/issues/7)
+     */
+    viewCount.href = "";
+    viewCount.style.display = "none";
+
+    const { parentElement } = viewCount;
+    if (!parentElement) return;
+
+    const dot = parentElement.querySelector<HTMLElement>("[aria-hidden]");
+    if (dot) {
+        dot.style.display = "none";
     }
 };
 
 const timeline = new Timeline();
-timeline.onNewTweet(() => {
-    onNewTweet();
+timeline.onNewTweet((tweet) => {
+    onNewTweet(tweet);
 });
